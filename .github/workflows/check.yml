@@ -24,7 +24,6 @@ jobs:
             --accept 200,202,206,403,429
             --exclude '^https://wa\.me/'
             --exclude '^mailto:'
-            --exclude '^https://stillrhodes\.com/en'
             index.html privacy.html 404.html en/index.html en/privacy.html
           fail: true
 
