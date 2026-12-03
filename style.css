@@ -188,6 +188,11 @@ h1, h2, h3, .garamond {
   background: rgba(255,255,255,0.15);
 }
 
+a.lang-btn {
+  text-decoration: none;
+  display: inline-block;
+}
+
 /* Hero - Presence centered */
 .hero {
   min-height: 100vh;
@@ -402,10 +407,13 @@ h1, h2, h3, .garamond {
   color: var(--cream);
 }
 
-/* Language visibility — gated on <html data-lang> set by the pre-paint script
-   in index.html so the right language is visible on first paint. */
-html[data-lang="en"] [data-lang="el"]:not(.lang-btn) { display: none; }
-html[data-lang="el"] [data-lang="en"]:not(.lang-btn) { display: none; }
+/* Language visibility — html lang/data-lang in markup (no-JS safe); body.lang-* fallback. */
+html[data-lang="en"] [data-lang="el"]:not(.lang-btn),
+html[lang="en"] [data-lang="el"]:not(.lang-btn),
+body.lang-en [data-lang="el"]:not(.lang-btn) { display: none; }
+html[data-lang="el"] [data-lang="en"]:not(.lang-btn),
+html[lang="el"] [data-lang="en"]:not(.lang-btn),
+body.lang-el [data-lang="en"]:not(.lang-btn) { display: none; }
 
 /* Certification strip */
 .certification {
