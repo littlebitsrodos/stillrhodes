@@ -11,6 +11,8 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PAGES = [
   {
     file: 'index.html',
+    htmlLang: 'el',
+    htmlDataLang: 'el',
     canonical: 'https://stillrhodes.com/',
     el: 'https://stillrhodes.com/',
     en: 'https://stillrhodes.com/en/',
@@ -18,6 +20,8 @@ const PAGES = [
   },
   {
     file: 'en/index.html',
+    htmlLang: 'en',
+    htmlDataLang: 'en',
     canonical: 'https://stillrhodes.com/en/',
     el: 'https://stillrhodes.com/',
     en: 'https://stillrhodes.com/en/',
@@ -25,6 +29,8 @@ const PAGES = [
   },
   {
     file: 'privacy.html',
+    htmlLang: 'el',
+    htmlDataLang: 'el',
     canonical: 'https://stillrhodes.com/privacy',
     el: 'https://stillrhodes.com/privacy',
     en: 'https://stillrhodes.com/en/privacy',
@@ -32,6 +38,8 @@ const PAGES = [
   },
   {
     file: 'en/privacy.html',
+    htmlLang: 'en',
+    htmlDataLang: 'en',
     canonical: 'https://stillrhodes.com/en/privacy',
     el: 'https://stillrhodes.com/privacy',
     en: 'https://stillrhodes.com/en/privacy',
@@ -52,10 +60,25 @@ function parseHeadLinks(html) {
 
 let failed = false;
 
+function parseHtmlLangAttributes(html) {
+  const open = html.match(/<html\s+([^>]+)>/i)?.[1] ?? '';
+  const lang = open.match(/\blang="([^"]+)"/i)?.[1];
+  const dataLang = open.match(/\bdata-lang="([^"]+)"/i)?.[1];
+  return { lang, dataLang };
+}
+
 for (const page of PAGES) {
   const filePath = path.join(root, page.file);
   const html = fs.readFileSync(filePath, 'utf8');
   const { canonical, hreflangs } = parseHeadLinks(html);
+  const { lang, dataLang } = parseHtmlLangAttributes(html);
+
+  if (lang !== page.htmlLang || dataLang !== page.htmlDataLang) {
+    console.error(
+      `FAIL ${page.file}: <html> lang="${lang}" data-lang="${dataLang}"; expected lang="${page.htmlLang}" data-lang="${page.htmlDataLang}"`,
+    );
+    failed = true;
+  }
 
   if (canonical !== page.canonical) {
     console.error(`FAIL ${page.file}: canonical ${canonical} !== ${page.canonical}`);

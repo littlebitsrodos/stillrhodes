@@ -407,10 +407,13 @@ a.lang-btn {
   color: var(--cream);
 }
 
-/* Language visibility — gated on <html data-lang> set by the pre-paint script
-   in index.html so the right language is visible on first paint. */
-html[data-lang="en"] [data-lang="el"]:not(.lang-btn) { display: none; }
-html[data-lang="el"] [data-lang="en"]:not(.lang-btn) { display: none; }
+/* Language visibility — html lang/data-lang in markup (no-JS safe); body.lang-* fallback. */
+html[data-lang="en"] [data-lang="el"]:not(.lang-btn),
+html[lang="en"] [data-lang="el"]:not(.lang-btn),
+body.lang-en [data-lang="el"]:not(.lang-btn) { display: none; }
+html[data-lang="el"] [data-lang="en"]:not(.lang-btn),
+html[lang="el"] [data-lang="en"]:not(.lang-btn),
+body.lang-el [data-lang="en"]:not(.lang-btn) { display: none; }
 
 /* Certification strip */
 .certification {
