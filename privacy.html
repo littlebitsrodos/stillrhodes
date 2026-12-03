@@ -11,10 +11,12 @@
     (function(){
       try {
         var p = new URLSearchParams(location.search).get('lang');
-        var s = localStorage.getItem('lang');
-        var lang = (p === 'en' || p === 'el') ? p : (s === 'en' || s === 'el') ? s : 'el';
-        document.documentElement.lang = lang;
-        document.documentElement.dataset.lang = lang;
+        if (p === 'en') {
+          location.replace('/en/privacy');
+          return;
+        }
+        document.documentElement.lang = 'el';
+        document.documentElement.dataset.lang = 'el';
       } catch(e){}
     })();
     </script>
@@ -23,7 +25,7 @@
     <meta name="description" content="Πολιτική απορρήτου και στοιχεία επικοινωνίας για το Still Rhodes.">
     <link rel="canonical" href="https://stillrhodes.com/privacy">
     <link rel="alternate" hreflang="el" href="https://stillrhodes.com/privacy">
-    <link rel="alternate" hreflang="en" href="https://stillrhodes.com/privacy?lang=en">
+    <link rel="alternate" hreflang="en" href="https://stillrhodes.com/en/privacy">
     <link rel="alternate" hreflang="x-default" href="https://stillrhodes.com/privacy">
 
     <meta name="theme-color" content="#faf8f5">
@@ -101,8 +103,8 @@
 <body class="lang-el">
 
     <nav class="lang-toggle" aria-label="Language">
-        <button class="lang-btn active" data-lang="el" aria-pressed="true" onclick="setLang('el')">Ελ</button>
-        <button class="lang-btn" data-lang="en" aria-pressed="false" onclick="setLang('en')">En</button>
+        <span class="lang-btn active" aria-current="true">Ελ</span>
+        <a href="/en/privacy" class="lang-btn" hreflang="en">En</a>
     </nav>
 
     <header class="legal-header">
@@ -217,19 +219,5 @@
         <p>© 2026 Still Rhodes</p>
     </footer>
 
-    <script>
-        function setLang(lang) {
-            document.documentElement.lang = lang;
-            document.documentElement.dataset.lang = lang;
-            document.body.className = 'lang-' + lang;
-            try { localStorage.setItem('lang', lang); } catch (e) {}
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                const active = btn.dataset.lang === lang;
-                btn.classList.toggle('active', active);
-                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            });
-        }
-        setLang(document.documentElement.dataset.lang || 'el');
-    </script>
 </body>
 </html>

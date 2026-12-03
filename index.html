@@ -11,16 +11,17 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <!-- Pre-paint language gate: must run before stylesheet so the right
-         language is visible to first paint and to crawlers fetching ?lang=en. -->
+    <!-- Pre-paint: Greek only; ?lang=en redirects to static /en/ (backward compat). -->
     <script>
     (function(){
       try {
         var p = new URLSearchParams(location.search).get('lang');
-        var s = localStorage.getItem('lang');
-        var lang = (p === 'en' || p === 'el') ? p : (s === 'en' || s === 'el') ? s : 'el';
-        document.documentElement.lang = lang;
-        document.documentElement.dataset.lang = lang;
+        if (p === 'en') {
+          location.replace('/en/');
+          return;
+        }
+        document.documentElement.lang = 'el';
+        document.documentElement.dataset.lang = 'el';
       } catch(e){}
     })();
     </script>
@@ -30,7 +31,7 @@
     <meta name="description" content="Εξερευνήστε τη σιωπή και τη διαφάνεια του νου. Μαθήματα διαλογισμού στη Ρόδο, ομαδικές και ιδιωτικές συνεδρίες στη Μεσαιωνική Πόλη και το Φαληράκι.">
     <link rel="canonical" href="https://stillrhodes.com/">
     <link rel="alternate" hreflang="el" href="https://stillrhodes.com/">
-    <link rel="alternate" hreflang="en" href="https://stillrhodes.com/?lang=en">
+    <link rel="alternate" hreflang="en" href="https://stillrhodes.com/en/">
     <link rel="alternate" hreflang="x-default" href="https://stillrhodes.com/">
 
     <!-- Open Graph -->
@@ -190,8 +191,8 @@
 <body class="lang-el">
 
     <nav class="lang-toggle" aria-label="Language">
-        <button class="lang-btn active" data-lang="el" aria-pressed="true" onclick="setLang('el')">Ελ</button>
-        <button class="lang-btn" data-lang="en" aria-pressed="false" onclick="setLang('en')">En</button>
+        <span class="lang-btn active" aria-current="true">Ελ</span>
+        <a href="/en/" class="lang-btn" hreflang="en">En</a>
     </nav>
 
     <header class="hero">
@@ -333,22 +334,6 @@
     </footer>
 
     <script>
-        function setLang(lang) {
-            document.documentElement.lang = lang;
-            document.documentElement.dataset.lang = lang;
-            document.body.className = 'lang-' + lang;
-            try { localStorage.setItem('lang', lang); } catch (e) {}
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                const active = btn.dataset.lang === lang;
-                btn.classList.toggle('active', active);
-                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-            });
-        }
-
-        // Sync UI to whatever the pre-paint script (in <head>) decided.
-        setLang(document.documentElement.dataset.lang || 'el');
-
-
         // Scroll-reveal: only hide elements below the initial viewport.
         // Above-fold stays visible so crawlers, link-preview bots, and
         // non-scrolling users see content without waiting on scroll.

@@ -188,6 +188,11 @@ h1, h2, h3, .garamond {
   background: rgba(255,255,255,0.15);
 }
 
+a.lang-btn {
+  text-decoration: none;
+  display: inline-block;
+}
+
 /* Hero - Presence centered */
 .hero {
   min-height: 100vh;
